@@ -301,8 +301,10 @@ POW2 = [1 << i for i in range(40)]
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open(os.path.join("/input", name), "rb") as fh:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(os.path.join(in_dir, name), "rb") as fh:
         nums = list(map(int, fh.read().split()))
     answers = []
     pos = 1
@@ -316,9 +318,9 @@ def main():
             masks.append(sum(map(POW2.__getitem__, nums[pos:pos + k])))
             pos += k
         answers.append(str(solve_one(u, masks)))
-    os.makedirs("/output", exist_ok=True)
+    os.makedirs(out_dir, exist_ok=True)
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open(os.path.join("/output", out_name), "w") as fh:
+    with open(os.path.join(out_dir, out_name), "w") as fh:
         fh.write("\n".join(answers) + "\n")
 
 
